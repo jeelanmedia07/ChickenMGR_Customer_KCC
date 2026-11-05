@@ -134,9 +134,42 @@
         .nav-item.active { color: #059669; }
         .nav-icon { width: 22px; height: 22px; object-fit: contain; }
         
-        #complaintModal, #checkoutModal, #myOrdersModal, #dynamicModal, #recipesModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 9999; justify-content: center; align-items: center; }
+        #complaintModal, #checkoutModal, #myOrdersModal, #dynamicModal, #recipesModal, #coinPopupModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
         .modal-content-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 350px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); text-align: center; margin: auto; }
         
+        /* Attractive Graphical Coin Popup Style */
+        .coin-popup-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 24px;
+            padding: 28px 22px;
+            max-width: 330px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            border: 2px solid #fde68a;
+            position: relative;
+            animation: coinPopAnim 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes coinPopAnim {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .coin-icon-circle {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);
+            border: 4px solid #fef3c7;
+            font-size: 36px;
+        }
+
         /* Recipe PDF Item Button Style */
         .recipe-pdf-card {
             display: flex;
@@ -174,6 +207,21 @@
             <img src="premium-design-icon-of-shop-close-vector.jpg" alt="Shop Closed" class="closed-card-img">
             <h2>🔒 Shop is Currently Closed</h2>
             <p id="overlayClosedNoteText">Dukan abhi band hai. Kripya thodi der baad check karein.</p>
+        </div>
+    </div>
+
+    <!-- Graphical Coin Reward Popup Modal -->
+    <div id="coinPopupModal">
+        <div class="coin-popup-box">
+            <div class="coin-icon-circle">🪙</div>
+            <span style="background: #fef3c7; color: #b45309; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid #fde68a;">Digital Reward Earned</span>
+            <h2 style="margin: 12px 0 6px 0; color: #065f46; font-size: 20px; font-weight: 800;">Congratulations! 🎉</h2>
+            <p id="popupEarnedText" style="margin: 0 0 10px 0; color: #059669; font-size: 14px; font-weight: 700;">Aapne is order par +2 Coins earn kiye!</p>
+            <div style="background: #fffbeb; border: 1.5px dashed #f59e0b; padding: 10px; border-radius: 12px; margin-bottom: 16px;">
+                <p style="margin: 0; color: #92400e; font-size: 12px; font-weight: 700;" id="popupTotalCoinsText">Total Balance: 🪙 10 Coins</p>
+                <p style="margin: 3px 0 0 0; color: #b45309; font-size: 10.5px;" id="popupSubDescText">120 coins hote hi 1kg free chicken redeem karein!</p>
+            </div>
+            <button onclick="closeCoinPopup()" style="width: 100%; background: #059669; color: white; border: none; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(5,150,105,0.3);">Awesome, Thanks! 👍</button>
         </div>
     </div>
 
@@ -531,10 +579,41 @@
                 let data = snapshot.val();
                 if (data) {
                     let phoneKey = 'kcc_coins_' + phone;
+                    let oldData = JSON.parse(localStorage.getItem(phoneKey) || '{"coins": 0}');
+                    
+                    // Check if new coins earned via admin order completion
+                    if (data.coins > (oldData.coins || 0) && data.lastEarnedCoins) {
+                        let earned = data.lastEarnedCoins;
+                        let total = data.coins;
+                        
+                        showCoinPopup(earned, total);
+                    }
+
                     localStorage.setItem(phoneKey, JSON.stringify(data));
                     updateCoinsUI();
                 }
             });
+        }
+
+        function showCoinPopup(earned, total) {
+            let earnedText = document.getElementById('popupEarnedText');
+            let totalText = document.getElementById('popupTotalCoinsText');
+            let subDesc = document.getElementById('popupSubDescText');
+
+            earnedText.innerText = `Aapne is order par +${earned} Digital Coins earn kiye!`;
+            totalText.innerText = `Total Balance: 🪙 ${total} Coins`;
+
+            if (total >= 120) {
+                subDesc.innerText = `🎁 120+ Coins ho chuke hain! Ab aap 1kg free chicken redeem kar sakte hain!`;
+            } else {
+                subDesc.innerText = `120 coins hote hi 1kg free chicken reward milega!`;
+            }
+
+            document.getElementById('coinPopupModal').style.display = 'flex';
+        }
+
+        function closeCoinPopup() {
+            document.getElementById('coinPopupModal').style.display = 'none';
         }
 
         function initAppFeatures(shopOpen, closedNote) {
@@ -822,7 +901,7 @@
                                     <div style="display: flex; justify-content: space-between; font-weight: 700; color: #059669; margin-bottom: 4px;">
                                         <span>Token: #${ord.token || tokenKey}</span>
                                         <span style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: #334155; font-size: 10.5px;">${ord.orderType || 'Pickup'}</span>
-                                    </div>
+                               3     </div>
                                     <p style="margin: 2px 0; color: #334155;"><b>Items:</b> ${ord.items}</p>
                                     <p style="margin: 2px 0; color: #334155;"><b>Total:</b> ₹${ord.totalAmount}</p>
                                     <p style="margin: 2px 0;"><b>Status:</b> <span style="color: ${statusColor}; font-weight: 700;">${ord.status || 'Pending'}</span></p>
