@@ -129,12 +129,36 @@
         .app-footer { text-align: center; padding: 25px 10px 15px 10px; margin-top: 25px; color: #64748b; font-size: 13px; font-weight: 800; border-top: 1px solid #e2e8f0; background: #ffffff; }
         .footer-img { width: 100%; max-width: 480px; height: auto; border-radius: 12px; display: block; margin: 0 auto 12px auto; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
 
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 8px 0; z-index: 998; box-shadow: 0 -4px 12px rgba(0,0,0,0.05); max-width: 480px; margin: auto; }
-        .nav-item { text-align: center; font-size: 11px; font-weight: 700; color: #64748b; cursor: pointer; flex: 1; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; align-items: flex-end; padding: 8px 0; z-index: 998; box-shadow: 0 -4px 12px rgba(0,0,0,0.05); max-width: 480px; margin: auto; }
+        .nav-item { text-align: center; font-size: 11px; font-weight: 700; color: #64748b; cursor: pointer; flex: 1; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
         .nav-item.active { color: #059669; }
         .nav-icon { width: 22px; height: 22px; object-fit: contain; }
+        .nav-icon-kcc {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #059669;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            animation: kccAttentionPulse 2s infinite;
+        }
+        .nav-guide-badge {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            line-height: 1.3;
+        }
+        @keyframes kccAttentionPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { transform: scale(1.06); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
         
-        #complaintModal, #checkoutModal, #myOrdersModal, #dynamicModal, #recipesModal, #coinPopupModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
+        #complaintModal, #checkoutModal, #myOrdersModal, #dynamicModal, #kccInfoModal, #coinPopupModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); z-index: 99999; justify-content: center; align-items: center; padding: 20px; }
         .modal-content-box { background: white; padding: 22px; border-radius: 16px; width: 90%; max-width: 350px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); text-align: center; margin: auto; }
         
         /* Attractive Graphical Coin Popup Style */
@@ -168,33 +192,6 @@
             box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);
             border: 4px solid #fef3c7;
             font-size: 36px;
-        }
-
-        /* Recipe PDF Item Button Style */
-        .recipe-pdf-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            text-decoration: none;
-            color: #1e293b;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-        }
-        .recipe-pdf-card:hover {
-            border-color: #059669;
-            background: #f0fdf4;
-        }
-        .recipe-pdf-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 12.5px;
-            font-weight: 700;
         }
     </style>
 </head>
@@ -334,9 +331,10 @@
             <img src="Home.png" alt="Home" class="nav-icon">
             <span>Home</span>
         </div>
-        <div class="nav-item" onclick="openRecipesModal()">
-            <img src="Chicken Recipe.png" alt="Recipes" class="nav-icon">
-            <span>Recipes</span>
+        <div class="nav-item" onclick="openKccInfoModal()">
+            <span class="nav-guide-badge">How to use?</span>
+            <img src="Logo.png" alt="KCC" class="nav-icon-kcc">
+            <span style="color: #059669; font-weight: 800;">KCC</span>
         </div>
         <div class="nav-item" onclick="openMyOrders()">
             <img src="My Orders.png" alt="My Orders" class="nav-icon">
@@ -370,55 +368,41 @@
         </div>
     </div>
 
-    <!-- Recipes Modal (PDF Recipes List) -->
-    <div id="recipesModal">
+    <!-- KCC Info Modal (How to Use & About Us) -->
+    <div id="kccInfoModal">
         <div class="modal-content-box" style="max-width: 380px; text-align: left;">
-            <h3 style="margin-top: 0; color: #059669; font-size: 17px; font-weight: 700; text-align: center;">📕 Special Chicken Recipes</h3>
-            <p style="margin: 0 0 10px 0; font-size: 11.5px; color: #64748b; text-align: center;">Recipe dekhne ke liye kisi bhi dish par click karein:</p>
+            <div style="text-align: center; margin-bottom: 12px;">
+                <img src="Logo.png" alt="KCC Logo" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #059669; margin-bottom: 6px;">
+                <h3 style="margin: 0; color: #059669; font-size: 17px; font-weight: 800;">KCC - Kadir Chicken Center</h3>
+            </div>
             
-            <div style="max-height: 300px; overflow-y: auto; padding-right: 2px;">
-                <a href="Chicken Biryani.pdf" target="_blank" class="recipe-pdf-card">
-                    <div class="recipe-pdf-info">
-                        <span style="font-size: 18px;">📄</span>
-                        <span>Chicken Biryani Recipe</span>
-                    </div>
-                    <span style="color: #059669; font-weight: 700; font-size: 12px;">Open ➔</span>
-                </a>
+            <div style="max-height: 310px; overflow-y: auto; padding-right: 2px;">
+                <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+                    <h4 style="margin: 0 0 6px 0; color: #166534; font-size: 13px; font-weight: 800;">📱 ऐप कैसे इस्तेमाल करें?</h4>
+                    <ol style="margin: 0; padding-left: 18px; color: #1e293b; font-size: 12px; line-height: 1.6;">
+                        <li>सबसे पहले अपना पसंदीदा <b>आइटम चुनें</b> और <b>Add to Cart</b> पर क्लिक करें।</li>
+                        <li>अगले चरण में अपना <b>वज़न (Kg)</b> या <b>कीमत (₹)</b> डालें और कन्फ़र्म करें।</li>
+                        <li>अपना ऑर्डर प्रकार चुनें और <b>Place Order</b> करें।</li>
+                        <li>इसके बाद आपका ऑर्डर प्लेस हो जाएगा और आपको हर ऑर्डर पर <b>डिजिटल कॉइन्स (Digital Coins)</b> मिलेंगे।</li>
+                        <li>बस <b>120 कॉइन्स</b> होने पर उन्हें रिडीम करें और पाएं <b>1 किलो चिकन मुफ़्त (1kg Chicken FREE)!</b> 🎉</li>
+                    </ol>
+                </div>
 
-                <a href="Chicken Lolipop.pdf" target="_blank" class="recipe-pdf-card">
-                    <div class="recipe-pdf-info">
-                        <span style="font-size: 18px;">📄</span>
-                        <span>Chicken Lollipop Recipe</span>
-                    </div>
-                    <span style="color: #059669; font-weight: 700; font-size: 12px;">Open ➔</span>
-                </a>
-
-                <a href="Chicken Kabab.pdf" target="_blank" class="recipe-pdf-card">
-                    <div class="recipe-pdf-info">
-                        <span style="font-size: 18px;">📄</span>
-                        <span>Chicken Kabab Recipe</span>
-                    </div>
-                    <span style="color: #059669; font-weight: 700; font-size: 12px;">Open ➔</span>
-                </a>
-
-                <a href="Chicken Dalcha.pdf" target="_blank" class="recipe-pdf-card">
-                    <div class="recipe-pdf-info">
-                        <span style="font-size: 18px;">📄</span>
-                        <span>Chicken Dalcha Recipe</span>
-                    </div>
-                    <span style="color: #059669; font-weight: 700; font-size: 12px;">Open ➔</span>
-                </a>
-
-                <a href="Chicken Samoasa.pdf" target="_blank" class="recipe-pdf-card">
-                    <div class="recipe-pdf-info">
-                        <span style="font-size: 18px;">📄</span>
-                        <span>Chicken Samosa Recipe</span>
-                    </div>
-                    <span style="color: #059669; font-weight: 700; font-size: 12px;">Open ➔</span>
-                </a>
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px;">
+                    <h4 style="margin: 0 0 6px 0; color: #0f172a; font-size: 13px; font-weight: 800;">ℹ️ About Us</h4>
+                    <p style="margin: 0 0 6px 0; color: #475569; font-size: 12px; line-height: 1.5;">
+                        <b>Kadir Chicken Center (KCC)</b> — आपके लिए हमेशा 100% फ़्रेश, साफ़ और हाइजीनिक चिकन।
+                    </p>
+                    <p style="margin: 4px 0; color: #1e293b; font-size: 12px;">
+                        <b>📍 Address:</b> Jamdar Road, Kasba, Baramati
+                    </p>
+                    <p style="margin: 4px 0 0 0; color: #1e293b; font-size: 12px;">
+                        <b>📞 Phone Number:</b> <a href="tel:9096214201" style="color: #059669; font-weight: 700; text-decoration: none;">9096214201</a>
+                    </p>
+                </div>
             </div>
 
-            <button onclick="closeRecipesModal()" style="background: #059669; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; width: 100%; margin-top: 12px;">Close</button>
+            <button onclick="closeKccInfoModal()" style="background: #059669; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; width: 100%; margin-top: 12px;">Close</button>
         </div>
     </div>
 
@@ -861,13 +845,13 @@
             closeCheckoutModal();
         }
 
-        /* Recipes Modal Controls */
-        function openRecipesModal() {
-            document.getElementById('recipesModal').style.display = 'flex';
+        /* KCC Info Modal Controls */
+        function openKccInfoModal() {
+            document.getElementById('kccInfoModal').style.display = 'flex';
         }
 
-        function closeRecipesModal() {
-            document.getElementById('recipesModal').style.display = 'none';
+        function closeKccInfoModal() {
+            document.getElementById('kccInfoModal').style.display = 'none';
         }
 
         /* My Orders Modal Controls */
@@ -901,7 +885,7 @@
                                     <div style="display: flex; justify-content: space-between; font-weight: 700; color: #059669; margin-bottom: 4px;">
                                         <span>Token: #${ord.token || tokenKey}</span>
                                         <span style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: #334155; font-size: 10.5px;">${ord.orderType || 'Pickup'}</span>
-                               3     </div>
+                                    </div>
                                     <p style="margin: 2px 0; color: #334155;"><b>Items:</b> ${ord.items}</p>
                                     <p style="margin: 2px 0; color: #334155;"><b>Total:</b> ₹${ord.totalAmount}</p>
                                     <p style="margin: 2px 0;"><b>Status:</b> <span style="color: ${statusColor}; font-weight: 700;">${ord.status || 'Pending'}</span></p>
