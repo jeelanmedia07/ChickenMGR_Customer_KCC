@@ -23,34 +23,51 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: radial-gradient(circle at 50% 18%, #ffffff 0%, #dff3e6 55%, #bfe4cc 100%);
             color: var(--text-dark);
+        }
+
+        body {
             display: flex;
-            align-items: center;
+            align-items: stretch;
             justify-content: center;
-            padding: 16px;
         }
 
         .page {
             position: relative;
             width: 100%;
-            max-width: 420px;
-            border-radius: 26px;
+            max-width: 480px;
+            min-height: 100dvh;
             background: url("Background%20image.png") center / cover no-repeat,
                         linear-gradient(180deg, #dff3e6 0%, #f4fbf7 58%, #eaf7ee 100%);
-            padding: 22px 16px 24px;
-            box-shadow: 0 14px 32px rgba(6, 95, 34, 0.14);
+            padding: 28px 16px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
             overflow: hidden;
+        }
+
+        @media (min-width: 520px) {
+            body {
+                padding: 18px;
+                align-items: center;
+            }
+            .page {
+                min-height: auto;
+                border-radius: 26px;
+                box-shadow: 0 14px 32px rgba(6, 95, 34, 0.16);
+            }
         }
 
         .hero {
             position: relative;
             z-index: 1;
             text-align: center;
-            padding: 4px 8px 10px;
+            padding: 2px 6px 8px;
         }
 
         .logo-wrap {
-            width: 118px;
-            height: 118px;
+            width: 116px;
+            height: 116px;
             margin: 0 auto 8px;
             border-radius: 50%;
             background: #fff;
@@ -72,23 +89,39 @@
 
         .brand-title {
             margin: 2px 0 0;
-            font-size: 34px;
+            font-size: clamp(28px, 8.2vw, 36px);
             line-height: 1.05;
             font-weight: 900;
-            letter-spacing: 0.5px;
-            color: #0b5d22;
-            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+            color: #095720;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .brand-kcc {
+            font-weight: 950;
+            letter-spacing: -0.6px;
+            color: #064b1a;
+        }
+
+        .brand-fresh {
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #0f762d;
         }
 
         .tagline {
-            margin: 4px auto 12px;
+            margin: 6px auto 10px;
             display: inline-block;
-            font-size: 20px;
+            font-size: clamp(15px, 4.4vw, 19px);
             font-style: italic;
             font-weight: 700;
             color: #0c6b27;
             border-bottom: 2.5px solid #f59e0b;
-            padding-bottom: 2px;
+            padding-bottom: 3px;
+            white-space: nowrap;
         }
 
         .card-wrap {
@@ -123,6 +156,7 @@
             padding: 6px 22px;
             border-radius: 999px;
             box-shadow: 0 4px 10px rgba(6, 95, 34, 0.25);
+            white-space: nowrap;
         }
 
         .setup-card {
@@ -136,7 +170,7 @@
 
         .setup-card p {
             margin: 0 0 16px;
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.5;
             color: #1f4e2d;
             font-weight: 600;
@@ -170,6 +204,7 @@
 
         .field input {
             flex: 1;
+            min-width: 0;
             border: none;
             background: transparent;
             outline: none;
@@ -184,6 +219,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 4px;
         }
 
         .cta-row::before,
@@ -191,24 +227,26 @@
             content: "⚡";
             color: #f59e0b;
             font-size: 18px;
-            margin: 0 6px;
+            flex-shrink: 0;
         }
 
         .save-btn {
             flex: 1;
+            min-width: 0;
             height: 52px;
             border: none;
             border-radius: 16px;
             background: linear-gradient(180deg, #43d147 0%, #158a24 55%, #0a5e18 100%);
             color: #fff;
-            font-size: 17px;
+            font-size: clamp(14.5px, 4.1vw, 17px);
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 7px 0 #074712, 0 12px 20px rgba(10, 94, 24, 0.3);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 18px 0 22px;
+            padding: 0 14px 0 18px;
+            white-space: nowrap;
         }
 
         .save-btn:active {
@@ -217,14 +255,16 @@
         }
 
         .save-btn .arrow {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
             border-radius: 50%;
             border: 2px solid #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 15px;
+            margin-left: 8px;
         }
     </style>
 </head>
@@ -238,7 +278,10 @@
                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='Logo.png';}else{this.style.display='none';}"
                 >
             </div>
-            <h1 class="brand-title">KCC FRESH</h1>
+            <h1 class="brand-title">
+                <span class="brand-kcc">KCC</span>
+                <span class="brand-fresh">FRESH</span>
+            </h1>
             <div class="tagline">Fresh Chicken... Healthy Family...</div>
         </header>
 
